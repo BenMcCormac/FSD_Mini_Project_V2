@@ -1,8 +1,8 @@
 import Card from '../ui/Card';
-import classes from './MeetupItem.module.css';
+import classes from './PhotoItem.module.css';
 import { useRouter } from 'next/router';
 
-function MeetupItem(props) {
+function PhotoItem(props) {
   const router = useRouter();
 
   function showDetailsHandler() {
@@ -27,4 +27,4 @@ function MeetupItem(props) {
   );
 }
 
-export default MeetupItem;
+export default PhotoItem;

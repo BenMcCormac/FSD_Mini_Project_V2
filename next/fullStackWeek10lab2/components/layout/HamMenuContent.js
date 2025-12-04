@@ -26,7 +26,7 @@ export default function HamMenuContent(props) {
         }
     }
 
-    let contentJsx = props.contents.map((item, index) => (  //  [{title: 'Meeting 1', webAddress: '/meet1'}, {title: 'Meeting 2', webAddress: '/meet2'}]
+    let contentJsx = props.contents.map((item, index) => (  //  [{title: 'Photo 1', webAddress: '/photo1'}, {title: 'photo 2', webAddress: '/photo2'}]
         <div className={classes.menuItem} key={index} onClick={() => clicked(item.webAddress)} >{item.title} </div>
     ))
 

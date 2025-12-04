@@ -7,47 +7,47 @@ let Schema = require('mongoose').Schema;
 let oldMong = new Mongoose();
 oldMong.connect('mongodb://127.0.0.1:27017/db');
 
-let meetingSchema = new Schema({
-  meetingId: String,
+let photoSchema = new Schema({
+  photoId: String,
   title: String,
   image: String,
   address: String,
   description: String
-}, { collection: 'meetings' });
+}, { collection: 'photos' });
 
-let meetings = oldMong.model('meetings', meetingSchema);
+let photo = oldMong.model('photos', photoSchema);
 
 router.get('/', async function (req, res, next) {
-  const meetings = await getMeetings();
+  const photos = await getPhotos();
   res.render('index');
 });
 
-router.post('/getMeetings', async function (req, res, next) {
-  const meetings = await getMeetings();
-  res.json(meetings);
+router.post('/getphotos', async function (req, res, next) {
+  const photos = await getPhotos();
+  res.json(photos);
 });
 
-async function getMeetings() {
-  data = await meetings.find().lean();
-  return { meetings: data };
+async function getPhotos() {
+  data = await photo.find().lean();
+  return { photos: data };
 }
 
-router.post('/saveMeeting', async function (req, res, next) {
-  const meetings = await saveMeeting(req.body);
-  res.json(meetings);
+router.post('/savePhoto', async function (req, res, next) {
+  const photos = await savePhoto(req.body);
+  res.json(photos);
 });
 
-async function saveMeeting(theMeeting) {
-  console.log('theMeeting: ' + theMeeting);
-  await meetings.create(theMeeting,
+async function savePhoto(thePhoto) {
+  console.log('thePhoto: ' + thePhoto);
+  await photo.create(thePhoto,
     function (err, res) {
       if (err) {
-        console.log('Could not insert new meeting')
-        return { saveMeetingResponse: "fail" };
+        console.log('Could not insert new ')
+        return { savePhotoResponse: "fail" };
       }
     }
   )
-  return { saveMeetingResponse: "success" };
+  return { savePhotoResponse: "success" };
 }
 
 module.exports = router;
